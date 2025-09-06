@@ -1,0 +1,37 @@
+@use '../../style/helpers' as *;
+
+.modal {
+  &-overlay {
+    z-index: 1000;
+    position: fixed;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.5);
+    transition-duration: var(--transition-duration);
+
+    @include mobile-s{
+      background: var(--color-white);
+    }
+  }
+
+  &-content {
+    background: white;
+    padding: 40px;
+    border-radius: 12px;
+    width: fluid(940, 300);
+    height: fluid(768, 490);
+
+    @include mobile-s{
+      box-shadow: 0 7px 8px 0 rgba(0, 0, 0, 0.2);
+
+      padding: 20px 30px;
+    }
+  }
+}
+
+html.modal-open::-webkit-scrollbar,
+body.modal-open::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, Edge */
+}

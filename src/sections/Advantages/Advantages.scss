@@ -1,0 +1,88 @@
+@use '../../style/helpers/mixins' as *;
+@use '../../style/helpers/functions' as *;
+@use '../../style/helpers/media' as *;
+
+.advantages {
+  background: var(--color-grey);
+
+  &__inner {
+    padding: var(--section-padding-y) 0;
+  }
+
+  &__title {
+    @include fluid-text(50, 30);
+    font-weight: 600;
+    margin-bottom: fluid(60, 40);
+
+    @include mobile {
+      text-align: center;
+    }
+  }
+
+  &__list {
+    display: flex;
+    gap: 30px 40px;
+
+    @include mobile {
+      flex-direction: column;
+      text-align: center;
+    }
+  }
+
+  &__item {
+
+    &-header {
+      margin-bottom: fluid(20, 10);
+    }
+
+    &-description {
+      @include fluid-text(18, 16);
+      opacity: 0.7;
+    }
+
+    &-title {
+      @include fluid-text(24, 22);
+      position: relative;
+      font-weight: 600;
+      display: inline-flex;
+    }
+  }
+
+  &__badge {
+    @include fluid-text(16, 14);
+
+    background: var(--color-badge);
+    display: flex;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    justify-content: center;
+    align-items: center;
+    font-weight: 400;
+    position: absolute;
+    top: 0;
+    left: 110px;
+    cursor: pointer;
+  }
+
+  &__badge::after {
+    @include fluid-text(16, 14);
+    @include hide;
+
+    content: 'При наличии свободных мест';
+    position: absolute;
+    width: fluid(251, 224) ;
+    height: fluid(56, 52) ;
+    padding: 15px 20px;
+    background: var(--color-white);
+    border-radius: 5px;
+    bottom: 34px;
+    right: 0;
+    box-shadow: 0 2px 8px 0 rgba(20, 16, 36, 0.10);
+    transition-duration: var(--transition-duration);
+  }
+
+  &__badge:hover::after{
+    @include show;
+  }
+}

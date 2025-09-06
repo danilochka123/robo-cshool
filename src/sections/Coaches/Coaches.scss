@@ -1,0 +1,62 @@
+@use '../../style/helpers' as *;
+
+.coaches {
+  padding: var(--section-padding-y) 0;
+
+  &__title {
+    @include fluid-text(50, 30);
+    color: var(--color-black);
+    margin-bottom: fluid(60, 45);
+  }
+}
+
+.swiper-coaches {
+  .swiper-button {
+    &-next,
+    &-prev {
+      position: absolute;
+      bottom: -2px;
+      top: auto;
+      width: 40px;
+      height: 40px;
+
+      @include mobile-s{
+        @include hide
+      }
+    }
+
+    &-next:hover,
+    &-prev:hover {
+      opacity: 0.35;
+      transition-duration: var(--transition-duration);
+    }
+
+    &-prev {
+      right: 55px;
+      left: auto;
+    }
+
+    &-prev::after {
+      content: url("../../assets/icons/arrow.png");
+    }
+
+    &-next::after {
+      content: url("../../assets/icons/arrow.png");
+      transform: scaleX(-1)
+    }
+  }
+
+
+  .swiper-scrollbar.swiper-scrollbar-horizontal {
+    pointer-events: none;
+    width: fluid(360, 300);
+
+    @include mobile-s{
+      width: 97%;
+    }
+  }
+
+  .swiper-scrollbar .swiper-scrollbar-drag {
+    background: var(--color-black);
+  }
+}

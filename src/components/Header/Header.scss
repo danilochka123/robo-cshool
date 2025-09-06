@@ -1,0 +1,135 @@
+@use "../../style/helpers/functions" as *;
+@use '../../style/helpers/media' as *;
+@use '../../style/helpers/mixins' as *;
+
+.header {
+  background-color: var(--color-blue);
+  color: var(--color-white);
+  padding-inline: fluid(100, 10);
+  padding-block: fluid(30, 10);
+
+  @keyframes moveBox {
+    from {
+      transform: translateX(50%);
+    }
+    to {
+      transform: translateX(0%);
+    }
+  }
+
+  &__logo {
+    width: fluid(228, 136);
+  }
+
+  &__inner {
+    display: flex;
+    justify-content: space-between;
+    align-content: center;
+    column-gap: 5px;
+  }
+
+  &__nav {
+    align-content: center;
+
+    &-list {
+      display: flex;
+      column-gap: fluid(40, 5);
+      row-gap: 20px;
+
+      @include mobile {
+        flex-direction: column;
+      }
+    }
+
+    &-item {
+      box-sizing: border-box;
+      font-weight: 400;
+      font-size: 20px;
+      border-bottom: 1px solid var(--color-blue);
+      border-top: 1px solid var(--color-blue);
+      position: relative;
+
+      @include animationBorder;
+    }
+
+    @include mobile {
+      @include hide;
+
+      position: absolute;
+      background: var(--color-blue);
+      inset: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 200;
+
+      &-item {
+        font-weight: 600;
+        font-size: 30px;
+      }
+
+      &--open {
+        @include show;
+        animation: moveBox var(--transition-duration);
+
+      }
+    }
+  }
+
+  &__phone {
+    font-weight: 600;
+    font-size: fluid(30, 10);
+    align-content: center;
+    position: relative;
+    cursor: default;
+
+    @include mobile-above{
+      @include animationBorder
+    }
+
+    @include mobile {
+      @include hide;
+
+      position: absolute;
+      background: var(--color-blue);
+      inset: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 250%;
+      z-index: 200;
+
+      &--open {
+        @include show;
+        animation: moveBox var(--transition-duration);
+      }
+    }
+  }
+
+  &__buttons {
+    display: none;
+    column-gap: 10px;
+
+    @include mobile {
+      display: inherit;
+    }
+  }
+
+  &__button {
+    @include flex-center;
+
+    box-sizing: border-box;
+    width: 44px;
+    height: 44px;
+
+    border-color: transparent;
+    border-width: 1px;
+    border-radius: 10px;
+    background: linear-gradient(var(--color-blue), var(--color-blue)) padding-box, /* фон внутри */
+    linear-gradient(180deg, var(--color-white), transparent) border-box;
+
+    &-burger {
+      z-index: 300;
+    }
+  }
+}

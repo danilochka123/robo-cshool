@@ -1,0 +1,40 @@
+@use './helpers/constants' as *;
+@use './helpers/functions' as *;
+
+:root {
+  --color-white: #FFFFFF;
+  --color-black: #000000;
+
+  --color-red: #D52027;
+  --color-blue: #141024;
+  --color-grey: #F9F9F9;
+
+  --color-badge: rgba(20, 16, 36, 0.08);
+  --color-border: rgba(20, 16, 36, 0.2);
+
+  --border: var(--border-width-s) solid var(--color-white);
+
+  --border-width-xl: 6px;
+  --border-width-l: 4px;
+  --border-width-m: 3px;
+  --border-width-s: 1px;
+
+  --border-radius-xl: 20px;
+  --border-radius-l: 5px;
+
+  --font-family-base: 'Jost', sans-serif;
+
+  --container-width: #{
+    $container-desktop-width * 1px
+  };
+  --container-width-mini: #{
+    $container-desktop-width-mini * 1px
+  };
+
+  --container-padding-x: 10px;
+
+  --section-padding-y: #{fluid(120, 60)};
+
+  --transition-duration: 0.2s;
+  --transition-duration-longer: 0.4s;
+}
